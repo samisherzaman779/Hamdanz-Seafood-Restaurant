@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hamdanz Seafood Restaurant — Karachi</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#080c14;--deep:#0a1628;--navy:#0d2040;--teal:#0e8c7a;--teal-light:#14b8a0;--gold:#c9972a;--gold-light:#e8b84b;--cream:#f5efe6;--wa:#25d366;--wa-dark:#128c7e}
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--ink);color:var(--cream);font-family:'Cormorant Garamond',serif;overflow-x:hidden;cursor:none}
+  /* CURSOR */
+  .cursor{width:12px;height:12px;background:var(--gold-light);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .3s,height .3s;mix-blend-mode:screen}
+  .cursor-ring{width:36px;height:36px;border:1.5px solid rgba(201,151,42,.5);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .3s,height .3s}
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:22px 56px;background:linear-gradient(to bottom,rgba(8,12,20,.95),transparent);transition:all .4s}
+  nav.scrolled{background:rgba(8,12,20,.97);padding:13px 56px;border-bottom:1px solid rgba(201,151,42,.12);backdrop-filter:blur(20px)}
+  .nav-logo{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:700;letter-spacing:.08em;color:var(--cream);text-decoration:none}
+  .nav-logo span{color:var(--gold)}
+  .nav-links{display:flex;gap:34px;list-style:none}
+  .nav-links a{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(245,239,230,.65);text-decoration:none;transition:color .3s;position:relative}
+  .nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .3s;transform-origin:left}
+  .nav-links a:hover{color:var(--cream)}
+  .nav-links a:hover::after{transform:scaleX(1)}
+  .nav-right{display:flex;gap:10px;align-items:center}
+  .nav-order-btn{font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;background:var(--wa);color:#fff;border:none;padding:10px 16px;cursor:none;transition:all .3s;display:flex;align-items:center;gap:7px}
+  .nav-order-btn:hover{background:#20bb5a;transform:translateY(-1px)}
+  .nav-reserve{font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);background:var(--gold);border:none;padding:10px 16px;cursor:none;transition:all .3s}
+  .nav-reserve:hover{background:var(--gold-light)}
+  .cart-badge{background:var(--gold);color:var(--ink);font-family:'Space Mono',monospace;font-size:.5rem;font-weight:700;width:17px;height:17px;border-radius:50%;display:none;align-items:center;justify-content:center}
+  .cart-badge.show{display:flex}
+  /* HERO */
+  #hero{min-height:100vh;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 40%,#0d2a3a 0%,#080c14 70%)}
+  .waves-container{position:absolute;bottom:0;left:0;right:0;height:45%;overflow:hidden}
+  .wave{position:absolute;bottom:0;left:-50%;width:200%}
+  .wave1{animation:waveFlow 8s linear infinite}
+  .wave2{animation:waveFlow 12s linear infinite reverse;bottom:10px}
+  .wave3{animation:waveFlow 6s linear infinite;bottom:20px}
+  @keyframes waveFlow{0%{transform:translateX(0) scaleY(1)}50%{transform:translateX(-12%) scaleY(1.05)}100%{transform:translateX(0) scaleY(1)}}
+  .bubbles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .bubble{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(14,140,122,.3),transparent);animation:floatUp linear infinite}
+  @keyframes floatUp{0%{transform:translateY(100vh) scale(.5);opacity:0}20%{opacity:1}80%{opacity:.6}100%{transform:translateY(-20vh) scale(1);opacity:0}}
+  .hero-content{position:relative;z-index:2;text-align:center;padding:0 20px}
+  .hero-eyebrow{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.38em;text-transform:uppercase;color:var(--teal-light);margin-bottom:24px;opacity:0;animation:fadeUp 1s .3s forwards;display:flex;align-items:center;justify-content:center;gap:16px}
+  .hero-eyebrow::before,.hero-eyebrow::after{content:'';display:block;width:38px;height:1px;background:var(--teal-light);opacity:.5}
+  .hero-title{font-family:'Playfair Display',serif;font-size:clamp(3.5rem,8vw,7.5rem);font-weight:900;line-height:.9;opacity:0;animation:fadeUp 1s .5s forwards}
+  .hero-title .line1{display:block;color:var(--cream)}
+  .hero-title .line2{display:block;background:linear-gradient(135deg,var(--gold) 0%,var(--gold-light) 50%,var(--teal-light) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-style:italic}
+  .hero-sub{font-size:1.15rem;color:rgba(245,239,230,.55);margin-top:28px;letter-spacing:.04em;font-weight:300;opacity:0;animation:fadeUp 1s .7s forwards}
+  .hero-cta{margin-top:46px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;opacity:0;animation:fadeUp 1s .9s forwards}
+  .btn-primary{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;background:var(--gold);color:var(--ink);border:none;padding:15px 32px;cursor:none;text-decoration:none;transition:all .3s}
+  .btn-primary:hover{background:var(--gold-light);transform:translateY(-2px)}
+  .btn-wa{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;background:var(--wa);color:#fff;border:none;padding:15px 32px;cursor:none;text-decoration:none;transition:all .3s;display:flex;align-items:center;gap:9px}
+  .btn-wa:hover{background:#20bb5a;transform:translateY(-2px)}
+  .btn-outline{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;background:transparent;color:var(--cream);border:1px solid rgba(245,239,230,.3);padding:15px 32px;cursor:none;text-decoration:none;transition:all .3s}
+  .btn-outline:hover{border-color:var(--teal-light);color:var(--teal-light)}
+  .scroll-hint{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;animation:fadeIn 1s 1.6s forwards;z-index:2}
+  .scroll-hint span{font-family:'Space Mono',monospace;font-size:.5rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(245,239,230,.35)}
+  .scroll-line{width:1px;height:38px;background:linear-gradient(to bottom,rgba(201,151,42,.6),transparent);animation:scrollBob 2s ease-in-out infinite}
+  @keyframes scrollBob{0%,100%{opacity:1}50%{opacity:.3}}
+  /* MARQUEE */
+  .marquee-strip{background:var(--gold);padding:11px 0;overflow:hidden;white-space:nowrap}
+  .marquee-track{display:inline-block;animation:marquee 22s linear infinite}
+  .marquee-track span{font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink);padding:0 34px}
+  .marquee-track .dot{padding:0;opacity:.5}
+  @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  /* SECTIONS */
+  section{padding:108px 56px}
+  .section-label{font-family:'Space Mono',monospace;font-size:.56rem;letter-spacing:.36em;text-transform:uppercase;color:var(--teal-light);margin-bottom:18px;display:flex;align-items:center;gap:12px}
+  .section-label::before{content:'';display:block;width:22px;height:1px;background:var(--teal-light)}
+  .section-heading{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,4vw,3.8rem);font-weight:700;line-height:1.1;color:var(--cream)}
+  .section-heading em{font-style:italic;color:var(--gold)}
+  .divider{width:58px;height:2px;background:linear-gradient(to right,var(--gold),var(--teal-light));margin:18px 0 34px}
+  /* ABOUT */
+  #about{display:grid;grid-template-columns:1fr 1fr;gap:76px;align-items:center;background:var(--deep);position:relative;overflow:hidden}
+  #about::before{content:'';position:absolute;top:-100px;right:-100px;width:500px;height:500px;background:radial-gradient(circle,rgba(14,140,122,.06),transparent 70%);border-radius:50%}
+  .about-text p{font-size:1.08rem;line-height:1.85;color:rgba(245,239,230,.65);font-weight:300;margin-bottom:18px}
+  .about-text p strong{color:var(--cream);font-weight:600}
+  .about-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:44px}
+  .stat{background:var(--navy);padding:26px 18px;text-align:center;border-bottom:2px solid transparent;transition:border-color .3s}
+  .stat:hover{border-color:var(--gold)}
+  .stat-num{font-family:'Playfair Display',serif;font-size:2.3rem;font-weight:900;color:var(--gold);display:block}
+  .stat-label{font-family:'Space Mono',monospace;font-size:.52rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(245,239,230,.45);margin-top:5px;display:block}
+  .about-visual{position:relative;height:500px}
+  .about-img-main{width:80%;height:390px;background:linear-gradient(135deg,#0a2535,#0d3a2e);border:1px solid rgba(14,140,122,.2);position:absolute;top:0;right:0;display:flex;align-items:center;justify-content:center}
+  .about-img-main::before{content:'🦞';font-size:6rem;opacity:.3;animation:sway 4s ease-in-out infinite}
+  .about-img-accent{width:55%;height:196px;background:linear-gradient(135deg,#0d1f35,#091520);border:1px solid rgba(201,151,42,.15);position:absolute;bottom:0;left:0;display:flex;align-items:center;justify-content:center}
+  .about-img-accent::before{content:'🐟';font-size:3rem;opacity:.25}
+  .about-badge{position:absolute;top:50%;right:-18px;transform:translateY(-50%);width:78px;height:78px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;z-index:2}
+  .about-badge span{font-family:'Playfair Display',serif;font-size:.63rem;font-weight:700;color:var(--ink);text-align:center;line-height:1.2}
+  @keyframes sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+  /* MENU */
+  #menu{background:var(--ink)}
+  .menu-intro{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end;margin-bottom:52px}
+  .menu-intro p{font-size:1.05rem;color:rgba(245,239,230,.55);line-height:1.8;font-weight:300}
+  .menu-tabs{display:flex;border-bottom:1px solid rgba(245,239,230,.1);margin-bottom:38px;overflow-x:auto}
+  .tab{font-family:'Space Mono',monospace;font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;padding:12px 22px;cursor:none;color:rgba(245,239,230,.4);border:none;background:transparent;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .3s;white-space:nowrap}
+  .tab.active{color:var(--gold);border-bottom-color:var(--gold)}
+  .tab:hover{color:var(--cream)}
+  .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+  .menu-card{background:var(--deep);padding:26px 22px;position:relative;overflow:hidden;transition:transform .3s,background .3s;cursor:none}
+  .menu-card:hover{transform:translateY(-4px);background:var(--navy)}
+  .menu-card.featured{background:linear-gradient(135deg,#0d2535,#0a1a2a);border-left:2px solid var(--gold)}
+  .menu-card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+  .menu-card-emoji{font-size:1.75rem}
+  .menu-qty-ctrl{display:flex;align-items:center;gap:7px;opacity:0;transition:opacity .25s}
+  .menu-card:hover .menu-qty-ctrl{opacity:1}
+  .qty-btn{width:25px;height:25px;border:1px solid rgba(245,239,230,.2);background:rgba(245,239,230,.06);color:var(--cream);font-size:.85rem;cursor:none;display:flex;align-items:center;justify-content:center;transition:all .2s;user-select:none}
+  .qty-btn:hover{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+  .qty-num{font-family:'Space Mono',monospace;font-size:.7rem;min-width:16px;text-align:center;color:var(--gold)}
+  .menu-card-name{font-family:'Playfair Display',serif;font-size:1.12rem;font-weight:700;color:var(--cream);margin-bottom:6px;line-height:1.3}
+  .menu-card-desc{font-size:.87rem;color:rgba(245,239,230,.45);line-height:1.68;font-weight:300;margin-bottom:16px}
+  .menu-card-footer{display:flex;align-items:center;justify-content:space-between}
+  .menu-price{font-family:'Playfair Display',serif;font-size:1.04rem;color:var(--gold);font-weight:700}
+  .menu-tag{font-family:'Space Mono',monospace;font-size:.46rem;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;background:rgba(14,140,122,.15);border:1px solid rgba(14,140,122,.3);color:var(--teal-light)}
+  .add-btn{font-family:'Space Mono',monospace;font-size:.48rem;letter-spacing:.12em;text-transform:uppercase;background:transparent;border:1px solid rgba(201,151,42,.3);color:var(--gold);padding:5px 11px;cursor:none;transition:all .25s}
+  .add-btn:hover,.add-btn.added{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+  /* CART SIDEBAR */
+  .cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:400;opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(4px)}
+  .cart-overlay.open{opacity:1;pointer-events:all}
+  .cart-sidebar{position:fixed;top:0;right:0;bottom:0;width:420px;max-width:95vw;background:var(--deep);z-index:401;transform:translateX(100%);transition:transform .4s cubic-bezier(.16,1,.3,1);display:flex;flex-direction:column;border-left:1px solid rgba(201,151,42,.12)}
+  .cart-sidebar.open{transform:translateX(0)}
+  .cart-header{padding:26px 26px 18px;border-bottom:1px solid rgba(245,239,230,.08);display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
+  .cart-title{font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:700;color:var(--cream)}
+  .cart-title span{color:var(--gold);font-style:italic}
+  .cart-close{width:34px;height:34px;background:rgba(245,239,230,.07);border:1px solid rgba(245,239,230,.12);color:var(--cream);font-size:1rem;cursor:none;display:flex;align-items:center;justify-content:center;transition:all .2s}
+  .cart-close:hover{background:rgba(245,239,230,.15)}
+  .cart-body{flex:1;overflow-y:auto;padding:18px 26px}
+  .cart-body::-webkit-scrollbar{width:3px}
+  .cart-body::-webkit-scrollbar-thumb{background:rgba(201,151,42,.3);border-radius:2px}
+  .cart-empty{text-align:center;padding:56px 20px}
+  .cart-empty .eicon{font-size:2.8rem;margin-bottom:14px;opacity:.4}
+  .cart-empty p{font-family:'Space Mono',monospace;font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(245,239,230,.3)}
+  .cart-item{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid rgba(245,239,230,.06)}
+  .ci-emoji{font-size:1.5rem;flex-shrink:0}
+  .ci-info{flex:1}
+  .ci-name{font-family:'Playfair Display',serif;font-size:.98rem;font-weight:600;color:var(--cream);margin-bottom:3px}
+  .ci-price{font-family:'Space Mono',monospace;font-size:.58rem;color:var(--gold)}
+  .ci-controls{display:flex;align-items:center;gap:7px;margin-top:9px}
+  .ci-qbtn{width:23px;height:23px;border:1px solid rgba(245,239,230,.18);background:transparent;color:var(--cream);cursor:none;display:flex;align-items:center;justify-content:center;font-size:.78rem;transition:all .2s}
+  .ci-qbtn:hover{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+  .ci-qty{font-family:'Space Mono',monospace;font-size:.68rem;min-width:18px;text-align:center}
+  .ci-rm{font-family:'Space Mono',monospace;font-size:.46rem;letter-spacing:.1em;text-transform:uppercase;background:transparent;border:1px solid rgba(255,80,80,.2);color:rgba(255,100,100,.6);padding:3px 7px;cursor:none;transition:all .2s;margin-left:auto}
+  .ci-rm:hover{background:rgba(255,80,80,.12);color:rgba(255,130,130,.9)}
+  .ci-sub{font-family:'Playfair Display',serif;font-size:.92rem;color:var(--gold);font-weight:700;flex-shrink:0}
+  /* CART FORM */
+  .cfield-label{font-family:'Space Mono',monospace;font-size:.52rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(245,239,230,.4);display:block;margin:14px 0 7px}
+  .cfield{width:100%;background:rgba(8,12,20,.7);border:1px solid rgba(245,239,230,.1);color:var(--cream);font-family:'Cormorant Garamond',serif;font-size:.98rem;padding:10px 13px;outline:none;transition:border-color .3s}
+  .cfield:focus{border-color:rgba(37,211,102,.45)}
+  .cfield::placeholder{color:rgba(245,239,230,.25)}
+  .cfield-row{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  /* CART FOOTER */
+  .cart-footer{padding:18px 26px 26px;border-top:1px solid rgba(245,239,230,.08);flex-shrink:0}
+  .cart-total-row{display:flex;justify-content:space-between;align-items:center;margin:14px 0 18px;padding-top:14px;border-top:1px solid rgba(245,239,230,.1)}
+  .cart-total-label{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--cream)}
+  .cart-total-val{font-family:'Playfair Display',serif;font-size:1.38rem;font-weight:700;color:var(--gold)}
+  .cart-wa-btn{width:100%;font-family:'Space Mono',monospace;font-size:.63rem;letter-spacing:.18em;text-transform:uppercase;background:var(--wa);color:#fff;border:none;padding:17px;cursor:none;display:flex;align-items:center;justify-content:center;gap:11px;transition:all .3s}
+  .cart-wa-btn:hover{background:#20bb5a;transform:translateY(-1px)}
+  .cart-wa-note{font-family:'Space Mono',monospace;font-size:.48rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(245,239,230,.25);text-align:center;margin-top:9px}
+  /* FLOAT CART */
+  .float-cart{position:fixed;bottom:28px;right:28px;z-index:300;background:var(--wa);border:none;padding:13px 18px;cursor:none;display:flex;align-items:center;gap:9px;box-shadow:0 8px 32px rgba(37,211,102,.3);transition:all .3s;transform:translateY(80px);opacity:0}
+  .float-cart.visible{transform:translateY(0);opacity:1}
+  .float-cart:hover{background:#20bb5a;transform:translateY(-3px);box-shadow:0 12px 40px rgba(37,211,102,.4)}
+  .float-cart-label{font-family:'Space Mono',monospace;font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;color:#fff}
+  .float-cart-count{background:var(--gold);color:var(--ink);font-family:'Space Mono',monospace;font-size:.53rem;font-weight:700;width:19px;height:19px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+  /* WA SVG */
+  .wai{display:inline-flex}
+  /* EXPERIENCE */
+  #experience{background:var(--deep);display:grid;grid-template-columns:1fr 1fr;gap:76px;align-items:center}
+  .exp-visual{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2px;height:460px}
+  .exp-cell{background:var(--navy);display:flex;align-items:center;justify-content:center;font-size:2.8rem;position:relative;overflow:hidden;transition:background .4s}
+  .exp-cell:hover{background:rgba(14,140,122,.2)}
+  .exp-cell:first-child{grid-row:span 2}
+  .exp-cell .cell-label{position:absolute;bottom:14px;left:14px;font-family:'Space Mono',monospace;font-size:.48rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(245,239,230,.35)}
+  .exp-list{list-style:none;margin-top:32px}
+  .exp-list li{display:flex;gap:18px;align-items:flex-start;padding:16px 0;border-bottom:1px solid rgba(245,239,230,.06)}
+  .exp-icon{width:42px;height:42px;flex-shrink:0;background:rgba(14,140,122,.12);border:1px solid rgba(14,140,122,.2);display:flex;align-items:center;justify-content:center;font-size:1.05rem}
+  .exp-list-text h4{font-family:'Playfair Display',serif;font-size:1.02rem;font-weight:600;color:var(--cream);margin-bottom:3px}
+  .exp-list-text p{font-size:.88rem;color:rgba(245,239,230,.45);line-height:1.6;font-weight:300}
+  /* RESERVE */
+  #reserve{background:var(--navy);position:relative;overflow:hidden;text-align:center}
+  #reserve::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 80% at 50% 50%,rgba(14,140,122,.07),transparent 70%)}
+  #reserve .section-label{justify-content:center}
+  #reserve .section-label::after{content:'';display:block;width:22px;height:1px;background:var(--teal-light)}
+  .reserve-form{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:2px;max-width:840px;margin:38px auto 0;position:relative;z-index:1}
+  .reserve-form .cfield{padding:15px 16px}
+  .reserve-wa-btn{font-family:'Space Mono',monospace;font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;background:var(--wa);color:#fff;border:none;padding:15px 20px;cursor:none;display:flex;align-items:center;gap:7px;transition:all .3s;white-space:nowrap}
+  .reserve-wa-btn:hover{background:#20bb5a}
+  .reserve-note{font-family:'Space Mono',monospace;font-size:.5rem;letter-spacing:.13em;color:rgba(245,239,230,.3);margin-top:13px;position:relative;z-index:1}
+  /* CONTACT */
+  #contact{background:var(--ink);display:grid;grid-template-columns:1fr 1fr;gap:76px;align-items:start}
+  .contact-row{display:flex;gap:18px;align-items:flex-start;margin-bottom:26px}
+  .contact-icon{width:37px;height:37px;flex-shrink:0;background:rgba(201,151,42,.1);border:1px solid rgba(201,151,42,.2);display:flex;align-items:center;justify-content:center;font-size:.88rem}
+  .contact-text strong{display:block;font-family:'Space Mono',monospace;font-size:.52rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:3px}
+  .contact-text a,.contact-text span{font-size:.93rem;color:rgba(245,239,230,.6);line-height:1.6;text-decoration:none;transition:color .3s}
+  .contact-text a:hover{color:var(--teal-light)}
+  .contact-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+  .cbtn{font-family:'Space Mono',monospace;font-size:.56rem;letter-spacing:.13em;text-transform:uppercase;color:#fff;border:none;padding:13px 20px;cursor:none;text-decoration:none;display:flex;align-items:center;gap:7px;transition:all .3s}
+  .cbtn:hover{transform:translateY(-1px)}
+  .cbtn-wa{background:var(--wa)}
+  .cbtn-wa:hover{background:#20bb5a}
+  .cbtn-fb{background:#1877f2}
+  .cbtn-fb:hover{background:#166fe5}
+  .map-wrap{height:370px;border:1px solid rgba(14,140,122,.15);overflow:hidden}
+  .map-wrap iframe{width:100%;height:100%;border:0;filter:invert(.82) hue-rotate(175deg) brightness(.78) contrast(1.1)}
+  .map-link{display:block;margin-top:9px;font-family:'Space Mono',monospace;font-size:.53rem;letter-spacing:.17em;text-transform:uppercase;color:var(--teal-light);text-decoration:none;text-align:center;padding:9px;border:1px solid rgba(14,140,122,.22);transition:all .3s}
+  .map-link:hover{background:rgba(14,140,122,.08)}
+  /* FOOTER */
+  footer{background:#050810;padding:42px 56px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(245,239,230,.06);flex-wrap:wrap;gap:18px}
+  .footer-logo{font-family:'Playfair Display',serif;font-size:1.18rem;font-weight:700;color:var(--cream)}
+  .footer-logo span{color:var(--gold)}
+  .footer-copy{font-family:'Space Mono',monospace;font-size:.5rem;letter-spacing:.14em;color:rgba(245,239,230,.25)}
+  .footer-social{display:flex;gap:9px}
+  .sbtn{width:36px;height:36px;background:rgba(245,239,230,.05);border:1px solid rgba(245,239,230,.1);display:flex;align-items:center;justify-content:center;cursor:none;transition:all .3s;text-decoration:none;color:var(--cream);font-size:.8rem}
+  .sbtn.fb:hover{background:#1877f2;border-color:#1877f2}
+  .sbtn.wa:hover{background:var(--wa);border-color:var(--wa)}
+  /* FISH */
+  .fish-swim{position:fixed;pointer-events:none;z-index:50;font-size:1.2rem;opacity:.1;animation:swim 18s linear infinite;top:34%}
+  @keyframes swim{from{left:-5%;transform:scaleX(1)}49%{transform:scaleX(1)}50%{left:105%;transform:scaleX(-1)}to{left:-5%;transform:scaleX(-1)}}
+  /* TOAST */
+  .toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(16px);background:var(--wa);color:#fff;font-family:'Space Mono',monospace;font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;padding:11px 22px;z-index:500;opacity:0;transition:all .4s;pointer-events:none;white-space:nowrap;box-shadow:0 4px 20px rgba(37,211,102,.3)}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  /* ANIM */
+  @keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.visible{opacity:1;transform:translateY(0)}
+  .rd1{transition-delay:.1s}.rd2{transition-delay:.22s}.rd3{transition-delay:.34s}
+  /* RESPONSIVE */
+  @media(max-width:900px){
+    nav{padding:16px 18px}nav.scrolled{padding:11px 18px}.nav-links{display:none}
+    section{padding:66px 18px}
+    #about,#experience,#contact{grid-template-columns:1fr}
+    .menu-grid{grid-template-columns:1fr}
+    .menu-intro{grid-template-columns:1fr}
+    .reserve-form{grid-template-columns:1fr}
+    footer{padding:28px 18px}
+    .about-visual{height:240px}.about-badge{right:8px}
+    .cart-sidebar{width:100vw}.float-cart{bottom:18px;right:18px}
+    .exp-visual{height:260px}
+    .menu-qty-ctrl{opacity:1}
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="fish-swim">🐠</div>
+<div class="toast" id="toast"></div>
+
+<!-- CART OVERLAY -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+
+<!-- CART SIDEBAR -->
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <div class="cart-title">Your <span>Order</span></div>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-body" id="cartBody">
+    <div class="cart-empty"><div class="eicon">🌊</div><p>Your cart is empty</p></div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total-row">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-val" id="cartTotalDisplay">PKR 0</span>
+    </div>
+    <button class="cart-wa-btn" onclick="sendWhatsAppOrder()">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      Send Order via WhatsApp
+    </button>
+    <p class="cart-wa-note">Opens WhatsApp with your full order — we confirm in minutes</p>
+  </div>
+</div>
+
+<!-- FLOAT CART -->
+<button class="float-cart" id="floatCart" onclick="openCart()">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+  <span class="float-cart-label">View Order</span>
+  <span class="float-cart-count" id="floatCount">0</span>
+</button>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Hamdanz<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Find Us</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="nav-order-btn" onclick="openCart()">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      Order Now
+      <span class="cart-badge" id="navBadge">0</span>
+    </button>
+    <button class="nav-reserve" onclick="document.getElementById('reserve').scrollIntoView({behavior:'smooth'})">Reserve Table</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="bubbles" id="bubbles"></div>
+  <div class="waves-container">
+    <div class="wave wave1"><svg viewBox="0 0 1440 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,60 C240,100 480,20 720,60 C960,100 1200,20 1440,60 L1440,120 L0,120 Z" fill="rgba(14,140,122,0.18)"/></svg></div>
+    <div class="wave wave2"><svg viewBox="0 0 1440 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,40 C360,90 720,10 1080,55 C1260,78 1380,30 1440,45 L1440,120 L0,120 Z" fill="rgba(13,32,64,0.8)"/></svg></div>
+    <div class="wave wave3"><svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,30 C200,70 500,5 800,40 C1100,70 1300,15 1440,35 L1440,80 L0,80 Z" fill="rgba(8,12,20,0.9)"/></svg></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Karachi's Finest Seafood · Mehmoodabad</div>
+    <h1 class="hero-title"><span class="line1">Hamdanz</span><span class="line2">Seafood</span></h1>
+    <p class="hero-sub">Where the ocean meets your table — fresh, bold, unforgettable.</p>
+    <div class="hero-cta">
+      <a href="#menu" class="btn-primary">Explore the Menu</a>
+      <a href="#" class="btn-wa" onclick="event.preventDefault();openCart()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Order on WhatsApp
+      </a>
+      <a href="#reserve" class="btn-outline">Book a Table</a>
+    </div>
+  </div>
+  <div class="scroll-hint"><span>Scroll</span><div class="scroll-line"></div></div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span>Fresh Catches Daily</span><span class="dot">◆</span><span>Prawn Karahi</span><span class="dot">◆</span><span>Fish Biryani</span><span class="dot">◆</span><span>Lobster Grill</span><span class="dot">◆</span><span>Open Daily 12PM – 2AM</span><span class="dot">◆</span><span>WhatsApp: 0306-2949018</span><span class="dot">◆</span><span>Mehmoodabad Karachi</span><span class="dot">◆</span>
+    <span>Fresh Catches Daily</span><span class="dot">◆</span><span>Prawn Karahi</span><span class="dot">◆</span><span>Fish Biryani</span><span class="dot">◆</span><span>Lobster Grill</span><span class="dot">◆</span><span>Open Daily 12PM – 2AM</span><span class="dot">◆</span><span>WhatsApp: 0306-2949018</span><span class="dot">◆</span><span>Mehmoodabad Karachi</span><span class="dot">◆</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-text reveal">
+    <div class="section-label">Our Story</div>
+    <h2 class="section-heading">Born from the <em>Sea,</em><br>Served with Soul</h2>
+    <div class="divider"></div>
+    <p>At <strong>Hamdanz Seafood Restaurant</strong>, every dish begins at the harbor. We work with Karachi's local fishermen to bring the freshest catches — pomfret, prawns, lobster, crab — directly to your plate, with flavors still alive in every bite.</p>
+    <p>Located in the heart of <strong>Mehmoodabad, Karachi</strong>, our chefs blend generations-old Pakistani spice mastery with bold coastal cooking — an experience that is unmistakably Karachi. <strong>Open Daily 12 PM – 2 AM.</strong></p>
+    <div class="about-stats reveal rd2">
+      <div class="stat"><span class="stat-num">15+</span><span class="stat-label">Years of<br>Excellence</span></div>
+      <div class="stat"><span class="stat-num">40+</span><span class="stat-label">Signature<br>Dishes</span></div>
+      <div class="stat"><span class="stat-num">★ 4.8</span><span class="stat-label">Customer<br>Rating</span></div>
+    </div>
+  </div>
+  <div class="about-visual reveal rd2">
+    <div class="about-img-main"></div>
+    <div class="about-img-accent"></div>
+    <div class="about-badge"><span>Est.<br>2009</span></div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="menu-intro">
+    <div class="reveal">
+      <div class="section-label">The Menu</div>
+      <h2 class="section-heading">Signature <em>Dishes</em><br>of the Deep</h2>
+    </div>
+    <p class="reveal rd1">Add items to your cart, then place your order instantly via WhatsApp — we confirm within minutes.</p>
+  </div>
+  <div class="menu-tabs">
+    <button class="tab active" onclick="filterMenu('all',this)">All Items</button>
+    <button class="tab" onclick="filterMenu('grill',this)">Grills</button>
+    <button class="tab" onclick="filterMenu('curry',this)">Curries</button>
+    <button class="tab" onclick="filterMenu('rice',this)">Rice & Biryani</button>
+    <button class="tab" onclick="filterMenu('starter',this)">Starters</button>
+  </div>
+  <div class="menu-grid" id="menuGrid"></div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="exp-visual reveal">
+    <div class="exp-cell" style="font-size:3.5rem;background:linear-gradient(135deg,#0a1e2e,#0d2a1e)">🌊<span class="cell-label">Coastal Vibes</span></div>
+    <div class="exp-cell" style="background:linear-gradient(135deg,#0d1e30,#0a1520)">🎣<span class="cell-label">Daily Catch</span></div>
+    <div class="exp-cell" style="background:linear-gradient(135deg,#1a1208,#0d1520)">🔥<span class="cell-label">Live Grill</span></div>
+  </div>
+  <div class="reveal rd2">
+    <div class="section-label">The Experience</div>
+    <h2 class="section-heading">More than a Meal —<br>A <em>Journey</em></h2>
+    <div class="divider"></div>
+    <ul class="exp-list">
+      <li><div class="exp-icon">🦪</div><div class="exp-list-text"><h4>Daily Fresh Catch</h4><p>Our seafood arrives every morning from Karachi's fish harbor — peak freshness guaranteed.</p></div></li>
+      <li><div class="exp-icon">🔥</div><div class="exp-list-text"><h4>Live Grill Station</h4><p>Watch our chefs work the open grill — flames, aromas, and theatre all in one setting.</p></div></li>
+      <li><div class="exp-icon">📱</div><div class="exp-list-text"><h4>WhatsApp Ordering</h4><p>Browse our menu, build your cart, and send your order to WhatsApp for instant confirmation.</p></div></li>
+      <li><div class="exp-icon">🤝</div><div class="exp-list-text"><h4>Family Dining</h4><p>Spacious halls designed for large family gatherings, group meals and celebrations.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- RESERVE -->
+<section id="reserve">
+  <div class="section-label reveal" style="justify-content:center">Reserve a Table</div>
+  <h2 class="section-heading reveal" style="text-align:center">Book via <em>WhatsApp</em></h2>
+  <div class="reserve-form reveal rd1">
+    <input type="text" class="cfield" id="resName" placeholder="Your Name">
+    <input type="date" class="cfield" id="resDate">
+    <input type="number" class="cfield" id="resGuests" placeholder="No. of Guests" min="1" max="50">
+    <button class="reserve-wa-btn" onclick="sendReservation()">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      Confirm on WhatsApp
+    </button>
+  </div>
+  <p class="reserve-note reveal rd2">Call or WhatsApp: 0306-2949018 · Open Daily 12:00 PM – 2:00 AM · Mehmoodabad #3, Karachi</p>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="reveal">
+    <div class="section-label">Find Us</div>
+    <h2 class="section-heading">Visit <em>Hamdanz</em></h2>
+    <div class="divider"></div>
+    <div class="contact-row">
+      <div class="contact-icon">📍</div>
+      <div class="contact-text"><strong>Address</strong><span>Mehmoodabad Number 3,<br>Mehmoodabad, Karachi, Pakistan</span></div>
+    </div>
+    <div class="contact-row">
+      <div class="contact-icon">🕐</div>
+      <div class="contact-text"><strong>Hours</strong><span>Daily: 12:00 PM – 2:00 AM</span></div>
+    </div>
+    <div class="contact-row">
+      <div class="contact-icon">📞</div>
+      <div class="contact-text"><strong>Phone / WhatsApp</strong><a href="tel:+923062949018">0306-2949018</a></div>
+    </div>
+    <div class="contact-row">
+      <div class="contact-icon">✅</div>
+      <div class="contact-text"><strong>Services</strong><span>Dine-In · Takeaway · WhatsApp Orders</span></div>
+    </div>
+    <div class="contact-btns">
+      <a href="https://wa.me/923062949018?text=Hello%20Hamdanz!%20I%20would%20like%20to%20place%20an%20order." class="cbtn cbtn-wa" target="_blank">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Chat on WhatsApp
+      </a>
+      <a href="https://www.facebook.com/HamdanSeaFoodRestaurant/" class="cbtn cbtn-fb" target="_blank">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="white"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        Facebook Page
+      </a>
+    </div>
+  </div>
+  <div class="reveal rd2">
+    <div class="map-wrap">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3619.5!2d67.07274!3d24.85502!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33d8d46a954bd%3A0xb25a68acd1b862c9!2sHamdanz%20Seafood%20Restaurant!5e0!3m2!1sen!2spk!4v1713600000000" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+    <a href="https://www.google.com/maps/place/Hamdanz+Seafood+Restaurant/@24.8550174,67.0749385,17z" target="_blank" class="map-link">📍 Open in Google Maps ↗</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Hamdanz<span>.</span></div>
+  <p class="footer-copy">© 2025 Hamdanz Seafood Restaurant · Mehmoodabad, Karachi · All rights reserved.</p>
+  <div class="footer-social">
+    <a href="https://www.facebook.com/HamdanSeaFoodRestaurant/" class="sbtn fb" target="_blank" title="Facebook">f</a>
+    <a href="https://wa.me/923062949018" class="sbtn wa" target="_blank" title="WhatsApp">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    </a>
+    <a href="tel:+923062949018" class="sbtn" title="Call" style="font-size:.7rem">📞</a>
+  </div>
+</footer>
+
+<script>
+const WA = '923062949018';
+
+const MENU = [
+  {id:1,  emoji:'🦞', name:'Grilled Whole Lobster',   desc:'Whole lobster in garlic butter, lemon & herbs, grilled over open flame.',         price:3200, cat:'grill',   tag:"Chef's Pick",  featured:true},
+  {id:2,  emoji:'🍤', name:'Prawn Karahi',             desc:'Jumbo prawns in house karahi masala with tomatoes, green chillies & ginger.',      price:1800, cat:'curry',   tag:'Bestseller'},
+  {id:3,  emoji:'🍚', name:'Fish Biryani',             desc:'Fragrant basmati layered with spiced fish, caramelized onions & saffron dum.',     price:950,  cat:'rice',    tag:'Must Try'},
+  {id:4,  emoji:'🐟', name:'Pomfret Fry',              desc:'Whole pomfret in red spice paste — crispy outside, tender inside.',               price:1400, cat:'grill',   tag:'Classic'},
+  {id:5,  emoji:'🦀', name:'Crab Masala',              desc:'Whole crab slow-cooked in rich onion-tomato masala with coastal spices.',          price:2200, cat:'curry',   tag:'Seasonal'},
+  {id:6,  emoji:'🍢', name:'Fish Malai Boti',          desc:'Tender fish cubes in cream marinade, skewered & grilled in the tandoor.',          price:850,  cat:'starter', tag:'Starter'},
+  {id:7,  emoji:'🍤', name:'Prawn Biryani',            desc:'Spiced prawns in aromatic dum biryani — a house specialty since day one.',         price:1100, cat:'rice',    tag:'Bestseller'},
+  {id:8,  emoji:'🦑', name:'Grilled Squid',            desc:'Squid rings grilled with chilli flakes, served with garlic dipping sauce.',        price:1200, cat:'grill',   tag:'Grilled'},
+  {id:9,  emoji:'🥣', name:'Seafood Shorba',           desc:'Rich slow-simmered seafood broth with mixed fish, prawns & coastal aromatics.',    price:550,  cat:'starter', tag:'Soup'},
+  {id:10, emoji:'🦐', name:'Coconut Prawn Curry',      desc:'King prawns in velvety coconut-tomato gravy with curry leaves & South Asian spices.',price:1950,cat:'curry',  tag:'New'},
+  {id:11, emoji:'🐠', name:'Hira Fish Fillet',         desc:'Boneless Hira fillet marinated overnight, seared golden with lemon-herb butter.',  price:1650, cat:'grill',   tag:'Boneless'},
+  {id:12, emoji:'🍱', name:'Seafood Platter (2 Pax)',  desc:'Sharing platter — lobster tail, pomfret, prawns, squid & dipping sauces.',        price:4500, cat:'grill',   tag:'Sharing'},
+];
+
+let cart = {};
+
+// BUILD MENU
+function buildMenu(items){
+  const g = document.getElementById('menuGrid');
+  g.innerHTML = '';
+  items.forEach((item,i)=>{
+    const qty = cart[item.id]||0;
+    const d = document.createElement('div');
+    d.className='menu-card'+(item.featured?' featured':'');
+    d.dataset.cat=item.cat;
+    d.innerHTML=`
+      <div class="menu-card-top">
+        <span class="menu-card-emoji">${item.emoji}</span>
+        <div class="menu-qty-ctrl">
+          <button class="qty-btn" onclick="cq(${item.id},-1,event)">−</button>
+          <span class="qty-num" id="qn${item.id}">${qty}</span>
+          <button class="qty-btn" onclick="cq(${item.id},1,event)">+</button>
+        </div>
+      </div>
+      <div class="menu-card-name">${item.name}</div>
+      <div class="menu-card-desc">${item.desc}</div>
+      <div class="menu-card-footer">
+        <span class="menu-price">PKR ${item.price.toLocaleString()}</span>
+        <button class="add-btn${qty>0?' added':''}" id="ab${item.id}" onclick="addItem(${item.id},event)">${qty>0?'✓ Added':'+ Add'}</button>
+      </div>`;
+    d.style.cssText='opacity:0;transform:translateY(18px)';
+    g.appendChild(d);
+    setTimeout(()=>{ d.style.cssText='transition:opacity .4s ease,transform .4s ease,background .3s;opacity:1;transform:translateY(0)'; },i*45);
+  });
+}
+buildMenu(MENU);
+
+function filterMenu(cat,btn){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  buildMenu(cat==='all'?MENU:MENU.filter(i=>i.cat===cat));
+}
+
+function addItem(id,e){
+  e&&e.stopPropagation();
+  cart[id]=(cart[id]||0)+1;
+  syncCard(id); updateUI();
+  showToast(MENU.find(i=>i.id===id).emoji+' Added to order!');
+}
+function cq(id,d,e){
+  e&&e.stopPropagation();
+  cart[id]=Math.max(0,(cart[id]||0)+d);
+  if(cart[id]===0) delete cart[id];
+  syncCard(id); updateUI();
+}
+function syncCard(id){
+  const q=cart[id]||0;
+  const qn=document.getElementById('qn'+id);
+  const ab=document.getElementById('ab'+id);
+  if(qn) qn.textContent=q;
+  if(ab){ab.textContent=q>0?'✓ Added':'+ Add';ab.className='add-btn'+(q>0?' added':'');}
+}
+function total(){ return Object.entries(cart).reduce((s,[id,q])=>{const it=MENU.find(i=>i.id==id);return s+(it?it.price*q:0);},0); }
+function count(){ return Object.values(cart).reduce((a,b)=>a+b,0); }
+
+function updateUI(){
+  const c=count();
+  const nb=document.getElementById('navBadge');
+  nb.textContent=c; nb.className='cart-badge'+(c>0?' show':'');
+  const fc=document.getElementById('floatCart');
+  fc.className='float-cart'+(c>0?' visible':'');
+  document.getElementById('floatCount').textContent=c;
+  document.getElementById('cartTotalDisplay').textContent='PKR '+total().toLocaleString();
+  document.getElementById('cartFooter').style.display=c>0?'block':'none';
+  if(document.getElementById('cartSidebar').classList.contains('open')) renderCart();
+}
+
+function renderCart(){
+  const body=document.getElementById('cartBody');
+  const entries=Object.entries(cart).filter(([,q])=>q>0);
+  if(!entries.length){body.innerHTML='<div class="cart-empty"><div class="eicon">🌊</div><p>Your cart is empty</p></div>';return;}
+  let h='';
+  entries.forEach(([id,qty])=>{
+    const it=MENU.find(i=>i.id==id); if(!it) return;
+    h+=`<div class="cart-item">
+      <span class="ci-emoji">${it.emoji}</span>
+      <div class="ci-info">
+        <div class="ci-name">${it.name}</div>
+        <div class="ci-price">PKR ${it.price.toLocaleString()} each</div>
+        <div class="ci-controls">
+          <button class="ci-qbtn" onclick="cq(${it.id},-1,event);renderCart()">−</button>
+          <span class="ci-qty">${qty}</span>
+          <button class="ci-qbtn" onclick="cq(${it.id},1,event);renderCart()">+</button>
+          <button class="ci-rm" onclick="delete cart[${it.id}];syncCard(${it.id});updateUI()">Remove</button>
+        </div>
+      </div>
+      <span class="ci-sub">PKR ${(it.price*qty).toLocaleString()}</span>
+    </div>`;
+  });
+  h+=`
+    <label class="cfield-label">Special Instructions</label>
+    <textarea class="cfield" id="notes" rows="3" placeholder="Extra spicy, no onions, allergies…" style="resize:none;height:72px"></textarea>
+    <label class="cfield-label">Your Details</label>
+    <div class="cfield-row">
+      <input class="cfield" type="text" id="cname" placeholder="Your Name">
+      <input class="cfield" type="tel" id="cphone" placeholder="Phone Number">
+    </div>
+    <label class="cfield-label">Order Type</label>
+    <select class="cfield" id="otype" onchange="toggleAddr()" style="cursor:none">
+      <option value="Dine-In">🍽  Dine-In</option>
+      <option value="Takeaway">🥡  Takeaway</option>
+      <option value="Delivery">🛵  Delivery (in-area)</option>
+    </select>
+    <input class="cfield" type="text" id="caddr" placeholder="Delivery Address" style="display:none;margin-top:7px">`;
+  body.innerHTML=h;
+}
+
+function toggleAddr(){
+  const s=document.getElementById('otype');
+  const a=document.getElementById('caddr');
+  if(a&&s) a.style.display=s.value==='Delivery'?'block':'none';
+}
+
+function openCart(){ renderCart(); document.getElementById('cartSidebar').classList.add('open'); document.getElementById('cartOverlay').classList.add('open'); document.body.style.overflow='hidden'; }
+function closeCart(){ document.getElementById('cartSidebar').classList.remove('open'); document.getElementById('cartOverlay').classList.remove('open'); document.body.style.overflow=''; }
+
+function sendWhatsAppOrder(){
+  const entries=Object.entries(cart).filter(([,q])=>q>0);
+  if(!entries.length){showToast('🛒 Cart is empty!');return;}
+  const name=(document.getElementById('cname')||{}).value?.trim()||'';
+  const phone=(document.getElementById('cphone')||{}).value?.trim()||'';
+  const otype=(document.getElementById('otype')||{}).value||'Dine-In';
+  const addr=(document.getElementById('caddr')||{}).value?.trim()||'';
+  const notes=(document.getElementById('notes')||{}).value?.trim()||'';
+  let m='🦞 *New Order — Hamdanz Seafood*\n';
+  m+='━━━━━━━━━━━━━━━━━━\n';
+  if(name) m+=`👤 *Name:* ${name}\n`;
+  if(phone) m+=`📞 *Phone:* ${phone}\n`;
+  m+=`📋 *Type:* ${otype}\n`;
+  if(otype==='Delivery'&&addr) m+=`🏠 *Address:* ${addr}\n`;
+  m+='━━━━━━━━━━━━━━━━━━\n🍽 *Order Items:*\n';
+  entries.forEach(([id,qty])=>{ const it=MENU.find(i=>i.id==id); if(it) m+=`  ${it.emoji} ${it.name} ×${qty}  =  PKR ${(it.price*qty).toLocaleString()}\n`; });
+  m+='━━━━━━━━━━━━━━━━━━\n';
+  m+=`💰 *Total: PKR ${total().toLocaleString()}*\n`;
+  if(notes) m+=`\n📝 *Note:* ${notes}\n`;
+  m+='\nKindly confirm my order. Shukriya! 🙏';
+  window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(m),'_blank');
+}
+
+function sendReservation(){
+  const name=document.getElementById('resName').value.trim();
+  const date=document.getElementById('resDate').value;
+  const guests=document.getElementById('resGuests').value;
+  if(!name||!date||!guests){showToast('⚠️ Please fill all fields');return;}
+  const ds=new Date(date).toLocaleDateString('en-PK',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  let m='🍽 *Table Reservation — Hamdanz Seafood*\n━━━━━━━━━━━━━━━━━━\n';
+  m+=`👤 *Name:* ${name}\n📅 *Date:* ${ds}\n👥 *Guests:* ${guests}\n`;
+  m+='━━━━━━━━━━━━━━━━━━\nPlease confirm my reservation. Shukriya! 🙏';
+  window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(m),'_blank');
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2200);
+}
+
+// CURSOR
+const cursor=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px';});
+(function a(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(a);})();
+document.querySelectorAll('a,button,.menu-card,.tab').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cursor.style.width='20px';cursor.style.height='20px';ring.style.width='54px';ring.style.height='54px';});
+  el.addEventListener('mouseleave',()=>{cursor.style.width='12px';cursor.style.height='12px';ring.style.width='36px';ring.style.height='36px';});
+});
+
+// NAV SCROLL
+window.addEventListener('scroll',()=>document.getElementById('navbar').classList.toggle('scrolled',scrollY>60));
+
+// BUBBLES
+const be=document.getElementById('bubbles');
+for(let i=0;i<18;i++){const b=document.createElement('div');b.className='bubble';const s=Math.random()*60+20;b.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;animation-duration:${Math.random()*10+8}s;animation-delay:${Math.random()*8}s`;be.appendChild(b);}
+
+// REVEAL
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// DATE DEFAULT
+document.getElementById('resDate').value=new Date().toISOString().split('T')[0];
+</script>
+</body>
+</html>
